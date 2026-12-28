@@ -163,3 +163,7 @@ The following operations were verified:
 ### Get All Students – GET API
 
 ![Get All Students API](screenshots/postman-get-all-students.png)
+
+### Update Student – PUT API
+
+![Update Student API](screenshots/postman-update-student.png)
