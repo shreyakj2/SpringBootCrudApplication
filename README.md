@@ -167,3 +167,7 @@ The following operations were verified:
 ### Update Student – PUT API
 
 ![Update Student API](screenshots/postman-update-student.png)
+
+### Delete Student – DELETE API
+
+![Delete Student API](screenshots/postman-delete-student.png)
