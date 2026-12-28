@@ -153,3 +153,9 @@ The following operations were verified:
 - GET by ID: Successfully retrieved individual student records.
 - PUT: Successfully updated student information.
 - DELETE: Successfully deleted student records.
+
+## Screenshots
+
+### Create Student – POST API
+
+![Create Student API](screenshots/postman-create-student.png)
