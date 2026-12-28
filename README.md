@@ -159,3 +159,7 @@ The following operations were verified:
 ### Create Student – POST API
 
 ![Create Student API](screenshots/postman-create-student.png)
+
+### Get All Students – GET API
+
+![Get All Students API](screenshots/postman-get-all-students.png)
