@@ -4,6 +4,7 @@ package com.shreya.student_management.controller;
 import com.shreya.student_management.entity.Student;
 import com.shreya.student_management.service.StudentService;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +21,7 @@ public class StudentController {
 
     // Create student
     @PostMapping
-    public Student createStudent(@RequestBody Student student) {
+    public Student createStudent(@Valid @RequestBody Student student) {
         return studentService.saveStudent(student);
     }
 
@@ -32,7 +33,7 @@ public class StudentController {
 
     // Get student by ID
     @GetMapping("/{id}")
-    public Optional<Student> getStudentById(@PathVariable Long id) {
+    public Student getStudentById(@PathVariable Long id) {
         return studentService.getStudentById(id);
     }
 
@@ -45,7 +46,7 @@ public class StudentController {
 
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable Long id,
-                                 @RequestBody Student student) {
+                                 @Valid @RequestBody Student student) {
         return studentService.updateStudent(id, student);
     }
 }

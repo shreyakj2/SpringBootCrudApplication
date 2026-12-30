@@ -4,6 +4,7 @@ package com.shreya.student_management.service;
 import com.shreya.student_management.entity.Student;
 import com.shreya.student_management.repository.StudentRepository;
 import org.springframework.stereotype.Service;
+import com.shreya.student_management.exception.StudentNotFoundException;
 
 import java.util.List;
 import java.util.Optional;
@@ -29,19 +30,35 @@ public class StudentService {
     }
 
     // Get student by ID
-    public Optional<Student> getStudentById(Long id) {
-        return studentRepository.findById(id);
+    public Student getStudentById(Long id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new StudentNotFoundException(
+                                "Student not found with ID: " + id
+                        )
+                );
     }
 
     // Delete student
     public void deleteStudent(Long id) {
-        studentRepository.deleteById(id);
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new StudentNotFoundException(
+                                "Student not found with ID: " + id
+                        )
+                );
+
+        studentRepository.delete(student);
     }
 
     public Student updateStudent(Long id, Student updatedStudent) {
 
         Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+                .orElseThrow(() ->
+                        new StudentNotFoundException(
+                                "Student not found with ID: " + id
+                        )
+                );
 
         student.setFirstName(updatedStudent.getFirstName());
         student.setLastName(updatedStudent.getLastName());
