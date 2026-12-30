@@ -278,6 +278,12 @@ The following operations were verified:
 
 ![Delete Student API](screenshots/postman-delete-student.png)
 
+### Validation Error – 400 Bad Request
+
+This screenshot demonstrates email validation using an invalid email address.
+
+![Validation Error](screenshots/postman-validation-error.png)
+
 ## Author
 
 Shreya Jaiwant
