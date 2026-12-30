@@ -1,13 +1,14 @@
 
 package com.shreya.student_management.controller;
 
-import com.shreya.student_management.entity.Student;
+import com.shreya.student_management.dto.StudentRequestDTO;
+import com.shreya.student_management.dto.StudentResponseDTO;
 import com.shreya.student_management.service.StudentService;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/students")
@@ -21,19 +22,39 @@ public class StudentController {
 
     // Create student
     @PostMapping
-    public Student createStudent(@Valid @RequestBody Student student) {
-        return studentService.saveStudent(student);
+    public StudentResponseDTO createStudent(
+            @Valid @RequestBody StudentRequestDTO studentRequestDTO) {
+
+        return studentService.saveStudent(studentRequestDTO);
     }
 
     // Get all students
     @GetMapping
-    public List<Student> getAllStudents() {
+    public List<StudentResponseDTO> getAllStudents() {
         return studentService.getAllStudents();
+    }
+
+    // Get students with pagination
+    @GetMapping("/paginated")
+    public Page<StudentResponseDTO> getStudentsWithPagination(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
+
+        return studentService.getStudentsWithPagination(page, size);
+    }
+
+    // Get students with sorting
+    @GetMapping("/sorted")
+    public List<StudentResponseDTO> getStudentsWithSorting(
+            @RequestParam(defaultValue = "firstName") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction) {
+
+        return studentService.getStudentsWithSorting(sortBy, direction);
     }
 
     // Get student by ID
     @GetMapping("/{id}")
-    public Student getStudentById(@PathVariable Long id) {
+    public StudentResponseDTO getStudentById(@PathVariable Long id) {
         return studentService.getStudentById(id);
     }
 
@@ -45,8 +66,10 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public Student updateStudent(@PathVariable Long id,
-                                 @Valid @RequestBody Student student) {
-        return studentService.updateStudent(id, student);
+    public StudentResponseDTO updateStudent(
+            @PathVariable Long id,
+            @Valid @RequestBody StudentRequestDTO studentRequestDTO) {
+
+        return studentService.updateStudent(id, studentRequestDTO);
     }
 }
