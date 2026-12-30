@@ -3,6 +3,7 @@
 A RESTful Student Management Application built using Java, Spring Boot, Spring Data JPA, Hibernate, and MySQL.
 
 This application allows users to perform CRUD (Create, Read, Update, Delete) operations on student records through REST APIs.
+
 ## Technologies Used
 
 - Java 25
@@ -11,6 +12,10 @@ This application allows users to perform CRUD (Create, Read, Update, Delete) ope
 - Hibernate
 - MySQL 8.4
 - Maven
+- JUnit 5
+- Mockito
+- MockMvc
+- Jakarta Bean Validation
 - REST APIs
 - Postman
 - Git and GitHub
@@ -25,6 +30,12 @@ This application allows users to perform CRUD (Create, Read, Update, Delete) ope
 - Store student information in a MySQL database.
 - Perform database operations using Spring Data JPA.
 - Expose RESTful APIs using Spring Boot.
+- Validate student input using Jakarta Bean Validation.
+- Validate required fields and email format.
+- Handle exceptions globally using `@RestControllerAdvice`.
+- Return structured error responses for validation failures and students not found.
+- Write unit tests using JUnit 5 and Mockito.
+- Test REST controllers using Spring Boot Test and MockMvc.
 
 ## Project Structure
 
@@ -40,23 +51,37 @@ student-management/
 │   │   └── StudentRepository.java
 │   ├── service/
 │   │   └── StudentService.java
+│   ├── exception/
+│   │   ├── ApiErrorResponse.java
+│   │   ├── GlobalExceptionHandler.java
+│   │   ├── StudentNotFoundException.java
+│   │   └── ValidationErrorResponse.java
 │   └── StudentManagementApplication.java
 │
 ├── src/main/resources/
-│   ├── application.properties
-│   └── application-example.properties
+│   ├── application-example.properties
+│   └── application.properties (local configuration)
 │
-├── src/test/
+├── src/test/java/com/shreya/student_management/
+│   ├── controller/
+│   │   └── StudentControllerTest.java
+│   └── service/
+│       └── StudentServiceTest.java
+│
+├── screenshots/
 ├── pom.xml
-└── README.md
+├── README.md
+└── LICENSE
 ```
 
-This explains the responsibility of each package:
+### Package Responsibilities
 
 - **controller:** Handles incoming REST API requests.
 - **service:** Contains business logic.
 - **repository:** Communicates with the database.
 - **entity:** Represents the Student database table.
+- **exception:** Handles application exceptions and creates structured error responses.
+- **test:** Contains service-layer unit tests and controller-layer tests.
 
 ## REST API Endpoints
 
@@ -96,6 +121,85 @@ Base URL: `http://localhost:8080/api/students`
   "email": "shreya@gmail.com"
 }
 ```
+
+## Input Validation
+
+The application uses Jakarta Bean Validation annotations to validate student information.
+
+- `@NotBlank`: Ensures first name, last name, and email are not empty.
+- `@Email`: Validates the email address format.
+- `@Valid`: Triggers validation in the controller before processing requests.
+
+Invalid requests return HTTP `400 Bad Request` with structured validation error messages.
+
+## Exception Handling
+
+Global exception handling is implemented using `@RestControllerAdvice`.
+
+The application handles:
+
+- `StudentNotFoundException`: Returns HTTP `404 Not Found` when a student does not exist.
+- `MethodArgumentNotValidException`: Returns HTTP `400 Bad Request` when input validation fails.
+
+Error responses contain meaningful messages and appropriate HTTP status codes.
+
+## Unit and Controller Testing
+
+The application includes automated tests using JUnit 5, Mockito, and MockMvc.
+
+### Service Layer Testing
+
+`StudentServiceTest.java`
+
+Tests business logic independently by mocking the repository using Mockito.
+
+Test scenarios include:
+
+- Retrieve all students.
+- Retrieve a student by ID.
+- Handle student not found.
+- Create a student.
+- Update a student.
+- Delete a student.
+- Handle empty student lists.
+- Handle missing students during update and delete.
+
+### Controller Layer Testing
+
+`StudentControllerTest.java`
+
+Uses `@WebMvcTest` and MockMvc to test REST API endpoints without starting a real server.
+
+Test scenarios include:
+
+- GET all students.
+- GET student by ID.
+- POST create student.
+- PUT update student.
+- DELETE student.
+- Reject invalid email addresses.
+- Reject missing first names.
+- Reject missing last names.
+- Reject missing email addresses.
+
+### Run Tests
+
+Execute all automated tests using Maven:
+
+```bash
+./mvnw test
+```
+
+**Latest test execution results:**
+
+| Result | Count |
+|---|---:|
+| Tests run | 19 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+
+**Build Status: SUCCESS**
 
 ## How to Run the Project
 
@@ -153,6 +257,8 @@ The following operations were verified:
 - GET by ID: Successfully retrieved individual student records.
 - PUT: Successfully updated student information.
 - DELETE: Successfully deleted student records.
+- Validation: Invalid student input was rejected.
+- Exception handling: Missing student records returned HTTP 404.
 
 ## Screenshots
 
@@ -171,3 +277,9 @@ The following operations were verified:
 ### Delete Student – DELETE API
 
 ![Delete Student API](screenshots/postman-delete-student.png)
+
+## Author
+
+Shreya Jaiwant
+
+GitHub: [shreyakj2](https://github.com/shreyakj2)
